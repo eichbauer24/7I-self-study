@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7I Self-study: materials & organic chemistry</title>
+<style>
+:root{--ch:#008AD1;--chl:color-mix(in srgb,var(--ch) 12%,white);--ink:#1d2430;--mut:#5d6878;--line:#dfe4ea;--ok:#1f8a4c;--no:#c0392b;--bg:#f6f8fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.5;color:var(--ink);background:var(--bg)}
+#app{max-width:1120px;margin:0 auto;padding:18px}
+h1{font-weight:400;color:var(--ch);margin:.1em 0 .3em;font-size:30px}
+h2{color:var(--ch);font-weight:400;font-size:26px;margin:.2em 0}
+h3{color:var(--ch);font-weight:600;font-size:19px;margin:1em 0 .3em}
+.kicker{text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--mut)}
+.lead{font-size:18px}
+.muted{color:var(--mut)}.small{font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;border-left:8px solid var(--ch)}
+.start{max-width:560px;margin:40px auto}
+.fld{display:block;margin:12px 0;font-weight:600}
+.fld input{display:block;width:100%;margin-top:4px;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px}
+input.bad,textarea.bad{border-color:var(--no)!important;outline:2px solid #f3c2bc}
+.btn{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.btn:hover{border-color:var(--ch)}.btn:disabled{opacity:.5;cursor:default}
+.btn.primary{background:var(--ch);border-color:var(--ch);color:#fff;font-weight:600}
+.link{background:none;border:0;color:var(--ch);cursor:pointer;font:inherit;padding:0;text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:4px solid var(--ch);padding-bottom:8px;margin-bottom:14px}
+.top.slim{align-items:center}.ltop{flex:1;text-align:center;color:var(--mut)}.ltop b{color:var(--ch)}
+.who{color:var(--mut);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}
+.lcard{text-align:left;background:#fff;border:1px solid var(--line);border-left:8px solid var(--ch);border-radius:12px;padding:16px;cursor:pointer;font:inherit;color:inherit}
+.lcard:hover{box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.lnum{font-size:13px;text-transform:uppercase;color:var(--mut);letter-spacing:.06em}.ltitle{font-size:22px;color:var(--ch)}.lsub{font-weight:600}.lstat{margin-top:8px;font-size:14px;color:var(--mut)}
+.layout{display:grid;grid-template-columns:240px 1fr;gap:18px}
+.side{display:flex;flex-direction:column;gap:6px;position:sticky;top:10px;align-self:start}
+.nv{text-align:left;font:inherit;font-size:15px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;color:var(--ink)}
+.nv.on{border-color:var(--ch);box-shadow:inset 4px 0 0 var(--ch)}
+.nv.done::after{content:" ✔";color:var(--ok)}
+.tag{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;border-radius:4px;padding:1px 6px;margin-right:6px;background:var(--chl);color:var(--ch);font-weight:700}
+.t-quiz,.t-exam{background:var(--ch);color:#fff}
+.main{min-width:0}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:10px}.prog div{height:100%;background:var(--ch)}
+.time{color:var(--mut);font-size:14px;margin-bottom:6px}
+.blk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.blk.tip{background:var(--chl);border-color:transparent}
+.blk.book{border-left:6px solid #e0a100}.bk{font-weight:700;color:#9a6c00;margin-bottom:4px}
+.blk.tool .bk{color:var(--ch)}
+.qh{display:flex;justify-content:space-between}.qlab{font-weight:700;color:var(--ch)}.mk{color:var(--mut);font-weight:700}
+.qt{margin:4px 0 8px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;font:inherit;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--ch)}
+.opt:disabled{cursor:default}
+.ol{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--chl);color:var(--ch);font-weight:700;align-items:center;justify-content:center;flex:none}
+.opt.ok{border-color:var(--ok);background:#eaf7ef}.opt.ok .ol{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--no);background:#fcecea}.opt.no .ol{background:var(--no);color:#fff}
+.fb{margin-top:8px}.good{color:var(--ok);font-weight:600}.wrong{color:var(--no);font-weight:600}
+.ex{color:var(--mut);margin-top:4px}
+.inrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.inrow input.ans{flex:1;min-width:200px;padding:9px;font:inherit;border:1px solid var(--line);border-radius:8px}
+.inrow label input{width:60px;padding:6px;font:inherit;border:1px solid var(--line);border-radius:6px}
+textarea{width:100%;min-height:90px;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;resize:vertical}
+.chk{display:flex;gap:8px;align-items:center;font-weight:600}
+.ms{background:#f2f9f4;border:1px solid #cfe9d8;border-radius:10px;padding:10px 14px;margin-top:8px}.msh{font-weight:700;color:var(--ok)}
+.ms ul{margin:.3em 0;padding-left:1.2em}
+.self{margin-top:8px;font-weight:600}
+.sm{font:inherit;width:36px;height:32px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer;margin:0 2px}
+.sm.on{background:var(--ch);color:#fff;border-color:var(--ch)}
+.fig{margin:8px 0;color:var(--ink);text-align:center}.fig svg{display:inline-block;vertical-align:middle}
+.cap{font-size:14px;color:var(--mut)}
+.big{font-size:22px;padding:14px}
+.tb{border-collapse:collapse;width:100%;margin:8px 0;font-size:16px}
+.tb th{background:var(--ch);color:#fff;font-weight:600;text-align:left;padding:6px 10px}
+.tb td{border-bottom:1px solid var(--line);padding:6px 10px;vertical-align:middle}
+.tb tr:nth-child(even) td{background:#f8fafc}
+.tb.sm{width:auto}
+.tb svg{max-width:220px;height:auto}
+.mt td{padding:6px 8px;border-bottom:1px solid var(--line)}.mt select{font:inherit;padding:5px;border-radius:6px;border:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start}
+.card.mini{padding:12px;border-left-width:6px;font-size:15px}
+.we{background:var(--chl);border-radius:10px;padding:10px 14px;margin:10px 0}
+.row3{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}.row3.wrap{justify-content:space-around}
+.arrow{font-size:30px;color:var(--ch)}
+.steps{display:grid;gap:8px;margin:8px 0}.steps div{background:var(--chl);border-radius:8px;padding:8px 12px}.steps .n{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--ch);color:#fff;align-items:center;justify-content:center;margin-right:6px}
+.goals li{margin:4px 0}
+.pager{display:flex;justify-content:space-between;margin:18px 0 40px}
+.hand{background:#fff7e0;border:1px solid #f0d58a;border-radius:8px;padding:10px 14px;margin:10px 0}
+.scores{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}.scores div{flex:1;min-width:140px;background:var(--chl);border-radius:10px;padding:10px;text-align:center}.scores b{display:block;font-size:26px;color:var(--ch)}.scores span{font-size:14px;color:var(--mut)}
+.rep{white-space:pre-wrap;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:13px;max-height:300px;overflow:auto}
+sub{font-size:70%}
+@media (max-width:760px){.layout{grid-template-columns:1fr}.side{position:static;flex-direction:row;overflow-x:auto}.nv{white-space:nowrap}.two{grid-template-columns:1fr}.ltop{display:none}}
+</style></head><body><div id="app"></div>
+<script>
+/* ================= Molecule drawing ================= */
+const BL = 30;            // bond length
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function lblHTML(t){ // subscripts for digits in labels like CH3
+  return esc(t).replace(/(\d)/g,'<tspan baseline-shift="sub" font-size="70%">$1</tspan>');
+}
+/* atoms: [{x,y,l}] ; bonds: [[a,b,order]] ; extra: svg string; opts {circle:{x,y,r}, hl:[atomIdx...]} */
+function draw(atoms,bonds,opts={}){
+  const pad=18;
+  let xs=atoms.map(a=>a.x), ys=atoms.map(a=>a.y);
+  if(opts.extraBox){xs.push(...opts.extraBox.xs);ys.push(...opts.extraBox.ys);}
+  const minx=Math.min(...xs)-pad, maxx=Math.max(...xs)+pad, miny=Math.min(...ys)-pad, maxy=Math.max(...ys)+pad;
+  let s='';
+  if(opts.hlEllipse){const e=opts.hlEllipse; s+=`<ellipse cx="${e.cx}" cy="${e.cy}" rx="${e.rx}" ry="${e.ry}" transform="rotate(${e.rot||0} ${e.cx} ${e.cy})" fill="none" stroke="currentColor" stroke-dasharray="4 3" stroke-width="1.2"/>`;}
+  for(const [i,j,o] of bonds){
+    const A=atoms[i],B=atoms[j];
+    let dx=B.x-A.x, dy=B.y-A.y, L=Math.hypot(dx,dy), ux=dx/L, uy=dy/L;
+    const lw=l=>l.replace(/\d/g,'').length+0.6*(l.replace(/\D/g,'').length);const sz=l=>l?Math.max(8,Math.abs(ux)*(lw(l)*4.4+3)+Math.abs(uy)*9):0;const sa=sz(A.l), sb=sz(B.l);
+    const x1=A.x+ux*sa, y1=A.y+uy*sa, x2=B.x-ux*sb, y2=B.y-uy*sb;
+    const nx=-uy, ny=ux;
+    if(o===1){s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;}
+    else if(o===2){
+      if(A.l||B.l){ // centred double bond
+        s+=`<line x1="${x1+nx*2.5}" y1="${y1+ny*2.5}" x2="${x2+nx*2.5}" y2="${y2+ny*2.5}"/><line x1="${x1-nx*2.5}" y1="${y1-ny*2.5}" x2="${x2-nx*2.5}" y2="${y2-ny*2.5}"/>`;
+      } else {
+        const side=(o===2&&opts.dside&&opts.dside[i+'-'+j])||1;
+        s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+        const sh=0.15*L;
+        s+=`<line x1="${x1+ux*sh+nx*5*side}" y1="${y1+uy*sh+ny*5*side}" x2="${x2-ux*sh+nx*5*side}" y2="${y2-uy*sh+ny*5*side}"/>`;
+      }
+    } else if(o===3){
+      s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><line x1="${x1+nx*4}" y1="${y1+ny*4}" x2="${x2+nx*4}" y2="${y2+ny*4}"/><line x1="${x1-nx*4}" y1="${y1-ny*4}" x2="${x2-nx*4}" y2="${y2-ny*4}"/>`;
+    } else if(o===0){ // open bond (polymer)
+      s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+    }
+  }
+  if(opts.circle){const c=opts.circle; s+=`<circle cx="${c.x}" cy="${c.y}" r="${c.r}" fill="none"/>`;}
+  for(const a of atoms){ if(a.l){ s+=`<text x="${a.x}" y="${a.y}" text-anchor="middle" dominant-baseline="central" stroke="none" ${a.c?`fill="${a.c}"`:''}>${lblHTML(a.l)}</text>`; } }
+  if(opts.extra) s+=opts.extra;
+  const w=maxx-minx,h=maxy-miny;
+  return `<svg class="mol" viewBox="${minx} ${miny} ${w} ${h}" width="${Math.min(w*1.25,560)}" style="max-width:100%" role="img" aria-label="${esc(opts.alt||'structure')}"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="currentColor" font-family="Calibri,Carlito,Arial,sans-serif" font-size="15">${s}</g></svg>`;
+}
+/* Skeletal formula along a zigzag chain.
+   chain: array of labels ('' = carbon) ; bonds: {i:order} order of bond between chain[i] and chain[i+1] (0-indexed)
+   subs: [{at, chain:[labels...], order:1|2, side:'auto'|'up'|'down'}] */
+function skel(chain,bo={},subs=[],opts={}){
+  const atoms=[],bonds=[];
+  const dx=26, amp=15;
+  chain.forEach((l,i)=>atoms.push({x:i*dx,y:(i%2? -amp:0)+ (opts.flip? (i%2? amp*2:0):0),l}));
+  if(opts.flip){atoms.forEach((a,i)=>a.y=(i%2? 0:-amp));}
+  for(let i=0;i<chain.length-1;i++) bonds.push([i,i+1,bo[i]||1]);
+  for(const s of subs){
+    const A=atoms[s.at];
+    const up = s.side==='up'?true: s.side==='down'?false : (A.y<-1); // high atom -> branch up
+    const sgn= up?-1:1;
+    let prev=s.at;
+    s.chain.forEach((l,k)=>{
+      let x,y;
+      if(k===0){x=A.x+(s.dx||0); y=A.y+sgn*BL;}
+      else {const P=atoms[prev]; x=P.x+(k%2?dx:-dx)*(s.mirror?-1:1); y=P.y+sgn*amp;}
+      atoms.push({x,y,l,c:s.color});
+      bonds.push([prev,atoms.length-1,k===0?(s.order||1):1]);
+      prev=atoms.length-1;
+    });
+  }
+  return draw(atoms,bonds,opts);
+}
+/* Full structural formula on a grid: main = [{l:'C',up:'H',down:'H'}...], left:'H', right:'H' ; dbl:{i:2} bonds in main */
+function full(main,opts={}){
+  const atoms=[],bonds=[];const g=34;
+  let x=0;
+  if(opts.left){atoms.push({x:0,y:0,l:opts.left});x=g;}
+  const start=atoms.length;
+  main.forEach((m,i)=>{
+    atoms.push({x:x+i*g,y:0,l:m.l||'C'});
+    const ci=atoms.length-1;
+    if(i>0||opts.left) bonds.push([ci-1- (i>0? (main[i-1].nsub||0):0),ci,(opts.dbl&&opts.dbl[i-1])||1]);
+    let n=0;
+    if(m.up){atoms.push({x:x+i*g,y:-g,l:m.up});bonds.push([ci,atoms.length-1,m.upO||1]);n++;}
+    if(m.down){atoms.push({x:x+i*g,y:g,l:m.down});bonds.push([ci,atoms.length-1,m.downO||1]);n++;}
+    m.nsub=n;
+  });
+  // fix chain bonds (recompute properly)
+  const idx=[];let k=opts.left?1:0;
+  const chainIdx=[];
+  {let p=opts.left?1:0; main.forEach(m=>{chainIdx.push(p);p+=1+(m.up?1:0)+(m.down?1:0);});}
+  const nb=bonds.filter(b=>!(b[1]===chainIdx[0]&&opts.left)&&!chainIdx.includes(b[1]) || false);
+  const out=[];
+  if(opts.left) out.push([0,chainIdx[0],1]);
+  for(let i=1;i<chainIdx.length;i++) out.push([chainIdx[i-1],chainIdx[i],(opts.dbl&&opts.dbl[i-1])||1]);
+  main.forEach((m,i)=>{let p=chainIdx[i];let q=p+1; if(m.up){out.push([p,q,m.upO||1]);q++;} if(m.down){out.push([p,q,m.downO||1]);}});
+  if(opts.right){const last=atoms[chainIdx[chainIdx.length-1]];atoms.push({x:last.x+g*(opts.right.length>1?1.15:1),y:0,l:opts.right});out.push([chainIdx[chainIdx.length-1],atoms.length-1,1]);}
+  return draw(atoms,out,opts);
+}
+/* Addition polymer repeating unit: subs = [up1,down1,up2,down2] */
+function repUnit(sb,opts={}){
+  const g=34;
+  const atoms=[{x:-28,y:0,l:''},{x:0,y:0,l:'C'},{x:g,y:0,l:'C'},{x:g+28,y:0,l:''},
+    {x:0,y:-g,l:sb[0]},{x:0,y:g,l:sb[1]},{x:g,y:-g,l:sb[2]},{x:g,y:g,l:sb[3]}];
+  const bonds=[[0,1,0],[1,2,1],[2,3,0],[1,4,1],[1,5,1],[2,6,1],[2,7,1]];
+  const bx1=-15,bx2=g+15, by=g+10;
+  const extra=`<path d="M${bx1+5} ${-by} L${bx1} ${-by} L${bx1} ${by} L${bx1+5} ${by}" fill="none"/><path d="M${bx2-5} ${-by} L${bx2} ${-by} L${bx2} ${by} L${bx2-5} ${by}" fill="none"/><text x="${bx2+7}" y="${by+4}" font-size="13" stroke="none" font-style="italic">n</text>`;
+  return draw(atoms,bonds,{...opts,extra,extraBox:{xs:[bx2+14],ys:[-by,by+6]}});
+}
+/* Monomer C=C with four substituents [tl,bl,tr,br] */
+function monomer(sb,opts={}){
+  const atoms=[{x:0,y:0,l:'C'},{x:34,y:0,l:'C'},{x:-20,y:-26,l:sb[0]},{x:-20,y:26,l:sb[1]},{x:54,y:-26,l:sb[2]},{x:54,y:26,l:sb[3]}];
+  return draw(atoms,[[0,1,2],[0,2,1],[0,3,1],[1,4,1],[1,5,1]],opts);
+}
+/* Benzene ring with substituent chain to the right */
+function benzene(subAtoms=[],subBonds=[],opts={}){
+  const r=BL, cx=0, cy=0, atoms=[];
+  for(let k=0;k<6;k++){const a=Math.PI/180*(60*k);atoms.push({x:cx+r*Math.cos(a),y:cy+r*Math.sin(a),l:''});}
+  const bonds=[];for(let k=0;k<6;k++)bonds.push([k,(k+1)%6,1]);
+  subAtoms.forEach(a=>atoms.push(a));
+  subBonds.forEach(b=>bonds.push(b));
+  return draw(atoms,bonds,{...opts,circle:{x:cx,y:cy,r:r*0.62}});
+}
+/* text formula with subscripts written as e.g. "CH3CH2" -> auto */
+function fml(t){return esc(t).replace(/([A-Za-z\)\]])(\d+)/g,'$1<sub>$2</sub>').replace(/_\{([^}]*)\}/g,'<sub>$1</sub>');}
+
+/* ================= State ================= */
+let S={student:'',klass:'',ans:{},started:{},finished:{},current:null,section:0};
+function load(){S.klass=APP.klass;try{const r=localStorage.getItem('learnapp_'+APP.id);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}}
+function save(){try{localStorage.setItem('learnapp_'+APP.id,JSON.stringify(S));}catch(e){}}
+const $=(q,el=document)=>el.querySelector(q);
+const norm=s=>String(s).toLowerCase().normalize('NFKD').replace(/[‐-―−]/g,'-').replace(/\s+/g,'').replace(/[.]/g,'').replace(/[₀-₉]/g,d=>'0123456789'['₀₁₂₃₄₅₆₇₈₉'.indexOf(d)]);
+
+/* ================= Rendering ================= */
+const app=()=>$('#app');
+function lessonById(id){return APP.lessons.find(l=>l.id===id);}
+function setColor(c){document.documentElement.style.setProperty('--ch',c);}
+
+function showStart(){
+  setColor(APP.color);
+  app().innerHTML=`
+  <div class="start card">
+    <div class="kicker">${esc(APP.klass)} · ${esc(APP.subject)}</div>
+    <h1>${esc(APP.title)}</h1>
+    <p class="lead">${APP.intro}</p>
+    <label class="fld">Your full name<input id="nm" autocomplete="name" value="${esc(S.student)}" placeholder="First name Last name"></label>
+    <label class="fld">Class<input id="kl" value="${esc(S.klass)}"></label>
+    <button class="btn primary" id="go">Start</button>
+    <p class="small muted">Your progress is saved on this device. At the end of each lesson you download a short report and hand it in.</p>
+  </div>`;
+  $('#go').onclick=()=>{const n=$('#nm').value.trim();if(n.split(/\s+/).length<2){$('#nm').classList.add('bad');$('#nm').focus();return;}S.student=n;S.klass=$('#kl').value.trim()||APP.klass;save();showHome();};
+}
+function lessonScore(L){
+  let auto=0,autoMax=0,self=0,selfMax=0,book=0,bookMax=0;
+  const per={};
+  L.sections.forEach(sec=>{
+    let a=0,m=0;
+    sec.items.forEach(it=>{
+      const r=S.ans[it.id];
+      if(['mcq','input'].includes(it.type)){m++;autoMax++; if(r&&r.correct){a++;auto++;}}
+      if(it.type==='match'){m+=it.rows.length;autoMax+=it.rows.length; if(r){a+=r.score||0;auto+=r.score||0;}}
+      if(it.type==='sa'){selfMax+=it.marks; if(r&&r.self!=null) self+=r.self;}
+      if(it.type==='book'){bookMax++; if(r&&r.done) book++;}
+    });
+    per[sec.title]={a,m};
+  });
+  return {auto,autoMax,self,selfMax,book,bookMax,per};
+}
+function showHome(){
+  setColor(APP.color);S.current=null;save();
+  app().innerHTML=`
+  <header class="top"><div><div class="kicker">${esc(S.klass)} · ${esc(APP.subject)}</div><h1>${esc(APP.title)}</h1></div>
+  <div class="who">${esc(S.student)} <button class="link" id="chg">change</button></div></header>
+  <p class="lead">Work through the lessons in order, one lesson per class period (about 50 minutes). Each lesson has: <b>Learn</b> sections with short tasks, <b>book work</b>, a <b>quiz</b> and <b>exam-style questions</b>. Finish each lesson with the <b>report</b>.</p>
+  <div class="grid">${APP.lessons.map((L,i)=>{const sc=lessonScore(L);const done=S.finished[L.id];
+    return `<button class="lcard" data-id="${L.id}" style="--ch:${L.color}">
+      <div class="lnum">Lesson ${i+1}</div><div class="ltitle">${esc(L.title)}</div><div class="lsub">${esc(L.sub)}</div>
+      <div class="lstat">${done?'✔ report created':S.started[L.id]?'in progress':'not started'} · auto-marked ${sc.auto}/${sc.autoMax}</div></button>`;}).join('')}</div>`;
+  app().querySelectorAll('.lcard').forEach(b=>b.onclick=()=>openLesson(b.dataset.id,0));
+  $('#chg').onclick=showStart;
+}
+function openLesson(id,secIdx){
+  const L=lessonById(id);setColor(L.color);
+  if(!S.started[id])S.started[id]=new Date().toISOString();
+  S.current=id;S.section=secIdx;save();
+  const sec=L.sections[secIdx];
+  const nav=L.sections.map((s,i)=>{const st=secState(s);return `<button class="nv ${i===secIdx?'on':''} ${st}" data-i="${i}"><span class="tag t-${s.kind}">${s.kind==='learn'?'Learn':s.kind==='quiz'?'Quiz':s.kind==='exam'?'Exam':s.kind==='report'?'Report':s.kind==='book'?'Book':'Start'}</span>${esc(s.title)}</button>`}).join('');
+  app().innerHTML=`
+  <header class="top slim"><button class="link" id="home">← All lessons</button><div class="ltop"><b>${esc(L.title)}</b> · ${esc(L.sub)}</div><div class="who">${esc(S.student)}</div></header>
+  <div class="layout"><nav class="side">${nav}</nav>
+  <main class="main"><div class="prog"><div style="width:${Math.round(100*secIdx/(L.sections.length-1))}%"></div></div>
+  <h2>${esc(sec.title)}</h2>${sec.time?`<div class="time">⏱ about ${sec.time} min</div>`:''}
+  <div id="items"></div>
+  <div class="pager">${secIdx>0?'<button class="btn" id="prev">← Back</button>':'<span></span>'}${secIdx<L.sections.length-1?'<button class="btn primary" id="next">Next →</button>':''}</div>
+  </main></div>`;
+  $('#home').onclick=showHome;
+  app().querySelectorAll('.nv').forEach(b=>b.onclick=()=>openLesson(id,+b.dataset.i));
+  if($('#prev'))$('#prev').onclick=()=>openLesson(id,secIdx-1);
+  if($('#next'))$('#next').onclick=()=>openLesson(id,secIdx+1);
+  const box=$('#items');
+  if(sec.kind==='report'){renderReport(L,box);}
+  else sec.items.forEach(it=>box.appendChild(renderItem(it)));
+  window.scrollTo(0,0);
+}
+function secState(s){
+  const ids=s.items.filter(i=>['mcq','input','match','sa','book'].includes(i.type));
+  if(!ids.length)return '';
+  const done=ids.every(i=>{const r=S.ans[i.id];if(!r)return false;if(i.type==='sa')return r.self!=null;if(i.type==='book')return r.done;if(i.type==='input')return r.final;return true;});
+  return done?'done':'';
+}
+function el(html){const d=document.createElement('div');d.innerHTML=html.trim();return d.firstChild;}
+function figHTML(it){return it.fig?`<div class="fig">${it.fig}</div>`:'';}
+
+function renderItem(it){
+  const T=it.type;
+  if(T==='html') return el(`<div class="blk learn">${it.html}</div>`);
+  if(T==='tip') return el(`<div class="blk tip">${it.html}</div>`);
+  if(T==='tool') return TOOLS[it.tool](it);
+  if(T==='mcq'){
+    const r=S.ans[it.id];
+    const d=el(`<div class="blk q"><div class="qh">${it.label?`<span class="qlab">${esc(it.label)}</span>`:''}${it.marks?`<span class="mk">[${it.marks}]</span>`:''}</div><div class="qt">${it.q}</div>${figHTML(it)}<div class="opts"></div><div class="fb"></div></div>`);
+    const box=d.querySelector('.opts');
+    it.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<span class="ol">${'ABCD'[i]}</span><span>${o}</span>`;
+      b.onclick=()=>{if(S.ans[it.id])return;S.ans[it.id]={v:i,correct:i===it.a};save();paint();};box.appendChild(b);});
+    function paint(){const r=S.ans[it.id];if(!r)return;box.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(i===it.a)b.classList.add('ok');if(i===r.v&&!r.correct)b.classList.add('no');});
+      d.querySelector('.fb').innerHTML=`<div class="${r.correct?'good':'wrong'}">${r.correct?'✔ Correct.':'✘ Not quite. The answer is '+'ABCD'[it.a]+'.'}</div>${it.ex?`<div class="ex">${it.ex}</div>`:''}`;}
+    paint();return d;
+  }
+  if(T==='input'){
+    const d=el(`<div class="blk q"><div class="qh">${it.label?`<span class="qlab">${esc(it.label)}</span>`:''}${it.marks?`<span class="mk">[${it.marks}]</span>`:''}</div><div class="qt">${it.q}</div>${figHTML(it)}<div class="inrow"><input class="ans" placeholder="${esc(it.ph||'Your answer')}"><button class="btn">Check</button></div><div class="fb"></div></div>`);
+    const inp=d.querySelector('input'),btn=d.querySelector('button');
+    function ok(v){
+      if(it.num){const x=parseFloat(String(v).replace(',','.'));return !isNaN(x)&&Math.abs(x-it.num[0])<=it.num[1]+1e-9;}
+      const n=norm(v);return it.accept.some(a=>norm(a)===n);}
+    function paint(){const r=S.ans[it.id];if(!r)return;inp.value=r.v;
+      const fb=d.querySelector('.fb');
+      if(r.final){inp.disabled=true;btn.disabled=true;fb.innerHTML=`<div class="${r.correct?'good':'wrong'}">${r.correct?'✔ Correct.':'✘ The answer is: <b>'+(it.show||esc(it.accept?it.accept[0]:it.num[0]))+'</b>'}</div>${it.ex?`<div class="ex">${it.ex}</div>`:''}`;}
+      else fb.innerHTML=`<div class="wrong">✘ Not yet. Check spelling, numbers and hyphens, then try once more.${it.hint?'<br><span class="muted">Hint: '+it.hint+'</span>':''}</div>`;}
+    btn.onclick=()=>{const v=inp.value.trim();if(!v)return;const r=S.ans[it.id]||{tries:0};if(r.final)return;r.tries++;r.v=v;r.correct=ok(v);r.final=r.correct||r.tries>=2;S.ans[it.id]=r;save();paint();};
+    inp.onkeydown=e=>{if(e.key==='Enter')btn.click();};
+    paint();return d;
+  }
+  if(T==='match'){
+    const r=S.ans[it.id];
+    const d=el(`<div class="blk q"><div class="qh">${it.label?`<span class="qlab">${esc(it.label)}</span>`:''}</div><div class="qt">${it.q}</div><table class="mt"></table><button class="btn">Check</button><div class="fb"></div></div>`);
+    const tb=d.querySelector('table');
+    it.rows.forEach((row,i)=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${row[0]}</td><td><select><option value="">— choose —</option>${it.opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select></td><td class="mk2"></td>`;tb.appendChild(tr);});
+    const btn=d.querySelector('button');
+    function paint(){const r=S.ans[it.id];if(!r)return;const sels=tb.querySelectorAll('select');
+      sels.forEach((s,i)=>{s.value=r.v[i];s.disabled=true;const okk=r.v[i]===it.rows[i][1];tb.rows[i].cells[2].innerHTML=okk?'<span class="good">✔</span>':`<span class="wrong">✘ ${esc(it.rows[i][1])}</span>`;});
+      btn.disabled=true;d.querySelector('.fb').innerHTML=`<div>${r.score}/${it.rows.length} correct.</div>${it.ex?`<div class="ex">${it.ex}</div>`:''}`;}
+    btn.onclick=()=>{const v=[...tb.querySelectorAll('select')].map(s=>s.value);if(v.some(x=>!x)){d.querySelector('.fb').innerHTML='<div class="wrong">Choose an answer in every row first.</div>';return;}
+      S.ans[it.id]={v,score:v.filter((x,i)=>x===it.rows[i][1]).length};save();paint();};
+    paint();return d;
+  }
+  if(T==='book'){
+    const r=S.ans[it.id]||{};
+    const d=el(`<div class="blk book"><div class="bk">📖 Book work</div><div class="qt">${it.text}</div><textarea placeholder="Write your answers here (or in your exercise book and write “in exercise book”)."></textarea><label class="chk"><input type="checkbox"> I have finished this book work</label></div>`);
+    const ta=d.querySelector('textarea'),cb=d.querySelector('input');ta.value=r.v||'';cb.checked=!!r.done;
+    ta.oninput=()=>{const x=S.ans[it.id]||{};x.v=ta.value;S.ans[it.id]=x;save();};
+    cb.onchange=()=>{const x=S.ans[it.id]||{};x.done=cb.checked;x.v=ta.value;S.ans[it.id]=x;save();};
+    return d;
+  }
+  if(T==='sa'){
+    const d=el(`<div class="blk q sa"><div class="qh">${it.label?`<span class="qlab">${esc(it.label)}</span>`:''}<span class="mk">[${it.marks}]</span></div><div class="qt">${it.q}</div>${figHTML(it)}
+      <textarea placeholder="${it.drawn?'Draw it in your exercise book, then describe it here or write “drawn in exercise book”.':'Write your answer here.'}"></textarea>
+      <button class="btn">Show markscheme</button><div class="msbox"></div></div>`);
+    const ta=d.querySelector('textarea'),btn=d.querySelector('button'),ms=d.querySelector('.msbox');
+    const r=S.ans[it.id]||{};ta.value=r.v||'';
+    ta.oninput=()=>{const x=S.ans[it.id]||{};if(x.shown)return;x.v=ta.value;S.ans[it.id]=x;save();};
+    function paint(){const r=S.ans[it.id];if(!r||!r.shown)return;ta.readOnly=true;btn.style.display='none';
+      ms.innerHTML=`<div class="ms"><div class="msh">Markscheme</div><ul>${it.ms.map(m=>`<li>${m} ✔</li>`).join('')}</ul>${it.msFig?`<div class="fig">${it.msFig}</div>`:''}${it.note?`<div class="ex">${it.note}</div>`:''}
+      <div class="self">Compare honestly. Marks you award yourself: ${[...Array(it.marks+1).keys()].map(k=>`<button class="sm ${r.self===k?'on':''}" data-k="${k}">${k}</button>`).join('')} / ${it.marks}</div></div>`;
+      ms.querySelectorAll('.sm').forEach(b=>b.onclick=()=>{S.ans[it.id].self=+b.dataset.k;save();paint();});}
+    btn.onclick=()=>{if(ta.value.trim().length<2){ta.classList.add('bad');ta.placeholder='Write an answer first – then you can see the markscheme.';return;}
+      const x=S.ans[it.id]||{};x.v=ta.value;x.shown=true;S.ans[it.id]=x;save();paint();};
+    paint();return d;
+  }
+  return el('<div></div>');
+}
+
+/* ================= Report ================= */
+function reportText(L){
+  const sc=lessonScore(L);
+  const lines=[];
+  lines.push(`${APP.title} – ${L.title}: ${L.sub}`);
+  lines.push(`Student: ${S.student}   Class: ${S.klass}`);
+  lines.push(`Started: ${fmt(S.started[L.id])}   Report created: ${fmt(new Date().toISOString())}`);
+  lines.push('');
+  lines.push(`Auto-marked tasks, quiz and exam MCQs: ${sc.auto}/${sc.autoMax}`);
+  lines.push(`Exam written answers (self-marked): ${sc.self}/${sc.selfMax}`);
+  lines.push(`Book work marked as finished: ${sc.book}/${sc.bookMax}`);
+  lines.push('');lines.push('Score per section:');
+  L.sections.forEach(s=>{const p=sc.per[s.title];if(p&&p.m)lines.push(`  ${s.title}: ${p.a}/${p.m}`);});
+  lines.push('');lines.push('Written answers:');
+  L.sections.forEach(s=>s.items.forEach(it=>{
+    const r=S.ans[it.id];
+    if(it.type==='sa'){lines.push(`  [${s.title}] ${strip(it.label||'')} ${strip(it.q).slice(0,90)}`);lines.push(`     Answer: ${r&&r.v?r.v.replace(/\n/g,' / '):'(no answer)'}`);lines.push(`     Self-marked: ${r&&r.self!=null?r.self:'–'}/${it.marks}`);}
+    if(it.type==='book'){lines.push(`  [Book] ${strip(it.text).slice(0,90)}`);lines.push(`     ${r&&r.done?'finished':'not finished'} – ${r&&r.v?r.v.replace(/\n/g,' / '):'(no notes)'}`);}
+  }));
+  const wrong=[];L.sections.forEach(s=>s.items.forEach(it=>{const r=S.ans[it.id];if((it.type==='mcq'||it.type==='input')&&r&&!r.correct)wrong.push(`  ${s.title}: ${strip(it.q).slice(0,80)}`);if((it.type==='mcq'||it.type==='input')&&!r)wrong.push(`  ${s.title}: (not answered) ${strip(it.q).slice(0,70)}`);}));
+  lines.push('');lines.push('Auto-marked questions answered wrongly or not answered:');lines.push(...(wrong.length?wrong:['  none']));
+  return lines.join('\n');
+}
+function strip(h){const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ').trim();}
+function fmt(iso){if(!iso)return '–';const d=new Date(iso);return d.toLocaleDateString('de-AT')+' '+d.toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit'});}
+function renderReport(L,box){
+  const sc=lessonScore(L);
+  box.appendChild(el(`<div class="blk learn"><p>Well done – this is the end of the lesson. Check the summary, then <b>download your report</b> and hand it in.</p>
+  <div class="hand">${APP.handin}</div>
+  <div class="scores"><div><b>${sc.auto}/${sc.autoMax}</b><span>auto-marked</span></div><div><b>${sc.self}/${sc.selfMax}</b><span>exam, self-marked</span></div><div><b>${sc.book}/${sc.bookMax}</b><span>book work done</span></div></div>
+  <pre class="rep"></pre>
+  <div class="inrow"><button class="btn primary" id="dl">Download report</button><button class="btn" id="cp">Copy report text</button></div><div class="fb" id="rfb"></div></div>`));
+  const t=reportText(L);$('.rep',box).textContent=t;
+  $('#dl').onclick=async()=>{S.finished[L.id]=new Date().toISOString();save();
+    const fn=`${S.klass}_${S.student.replace(/\s+/g,'_')}_${L.short}.txt`.replace(/[^\w.\-]/g,'');
+    const txt=reportText(L);const okMsg=()=>{$('#rfb').innerHTML=`<div class="good">Saved as <b>${esc(fn)}</b> – now hand it in.</div>`;};
+    if(window.claude&&typeof window.claude.use==='function'){try{const dl=await window.claude.use('downloads');if(dl){await dl.save({filename:fn,data:txt});okMsg();return;}}catch(err){$('#rfb').innerHTML='<div class="wrong">Download was not completed – try again or use Copy report text.</div>';return;}}
+    const blob=new Blob([txt],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();okMsg();};
+  $('#cp').onclick=async()=>{S.finished[L.id]=new Date().toISOString();save();try{await navigator.clipboard.writeText(reportText(L));$('#rfb').innerHTML='<div class="good">Copied – paste it into your hand-in.</div>';}catch(e){$('#rfb').innerHTML='<div class="wrong">Copy did not work – use Download instead.</div>';}};
+}
+
+/* ================= Tools ================= */
+const TOOLS={
+ triangle(it){
+  const d=el(`<div class="blk tool"><div class="bk">🔺 Bonding-triangle tool</div><p>Enter the electronegativities (Pauling, data booklet) of the two elements. The tool calculates Δχ and the mean χ and plots the point.</p>
+   <div class="inrow"><label>χ<sub>A</sub> <input id="ea" size="4" value="0.9"></label><label>χ<sub>B</sub> <input id="eb" size="4" value="3.2"></label><button class="btn">Plot</button></div><div id="tri"></div><div id="tout" class="ex"></div></div>`);
+  const W=420,H=280,x0=40,y0=240,sx=(W-60)/(4.0-0.79),sy=200/3.2;
+  const X=m=>x0+(m-0.79)*sx, Y=dd=>y0-dd*sy;
+  function plot(){
+   const a=parseFloat(d.querySelector('#ea').value.replace(',','.')),b=parseFloat(d.querySelector('#eb').value.replace(',','.'));
+   let pt='',txt='';
+   if(!isNaN(a)&&!isNaN(b)){const dd=Math.abs(a-b),m=(a+b)/2;pt=`<circle cx="${X(m)}" cy="${Y(dd)}" r="6" fill="var(--ch)"/>`;txt=`Δχ = |${a} − ${b}| = <b>${dd.toFixed(1)}</b> &nbsp; mean χ = (${a} + ${b})/2 = <b>${m.toFixed(2)}</b>. Compare the position with the regions in section 17 of the data booklet.`;}
+   const ticks=[1,1.5,2,2.5,3,3.5,4].map(t=>`<line x1="${X(t)}" y1="${y0}" x2="${X(t)}" y2="${y0+4}" stroke="#888"/><text x="${X(t)}" y="${y0+16}" font-size="10" text-anchor="middle" fill="#555">${t}</text>`).join('')+[0,0.5,1,1.5,2,2.5,3].map(t=>`<line x1="${x0-4}" y1="${Y(t)}" x2="${x0}" y2="${Y(t)}" stroke="#888"/><text x="${x0-7}" y="${Y(t)+3}" font-size="10" text-anchor="end" fill="#555">${t}</text>`).join('');
+   d.querySelector('#tri').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%"><line x1="${x0}" y1="${y0}" x2="${W-10}" y2="${y0}" stroke="#888"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="20" stroke="#888"/>${ticks}
+     <polygon points="${X(0.79)},${Y(0)} ${X(4.0)},${Y(0)} ${X(2.4)},${Y(3.2)}" fill="var(--chl)" stroke="var(--ch)"/>
+     <text x="${X(2.4)}" y="${Y(3.2)-6}" font-size="12" text-anchor="middle">ionic (CsF)</text><text x="${X(0.79)}" y="${y0-6}" font-size="12">metallic (Cs)</text><text x="${X(4.0)}" y="${y0-6}" font-size="12" text-anchor="end">covalent (F₂)</text>
+     <text x="${(x0+W)/2}" y="${H-2}" font-size="11" text-anchor="middle" fill="#555">mean electronegativity</text><text x="12" y="140" font-size="11" fill="#555" transform="rotate(-90 12 140)" text-anchor="middle">Δχ</text>${pt}</svg>`;
+   d.querySelector('#tout').innerHTML=txt;}
+  d.querySelector('button').onclick=plot;plot();return d;
+ }
+};
+
+
+/* ===== Molecule figures used in the content ===== */
+const M={};
+function buildFigs(){
+ M.butanoicSkel=skel(['','','','','OH'],{},[{at:3,chain:['O'],order:2}],{alt:'butanoic acid skeletal'});
+ M.butanoicFull=full([{up:'H',down:'H'},{up:'H',down:'H'},{up:'H',down:'H'},{up:'O',upO:2}],{left:'H',right:'OH',alt:'butanoic acid full structural'});
+ M.ethane=full([{up:'H',down:'H'},{up:'H',down:'H'}],{left:'H',right:'H',alt:'ethane'});
+ M.ethene=monomer(['H','H','H','H'],{alt:'ethene'});
+ M.ethyne=draw([{x:0,y:0,l:'H'},{x:34,y:0,l:'C'},{x:68,y:0,l:'C'},{x:102,y:0,l:'H'}],[[0,1,1],[1,2,3],[2,3,1]],{alt:'ethyne'});
+ M.pe=repUnit(['H','H','H','H'],{alt:'poly(ethene) repeating unit'});
+ M.clEthene=monomer(['H','H','H','Cl'],{alt:'chloroethene'});
+ M.pvc=repUnit(['H','H','H','Cl'],{alt:'poly(chloroethene)'});
+ M.propene=monomer(['H','H','H','CH3'],{alt:'propene'});
+ M.pp=repUnit(['H','H','H','CH3'],{alt:'poly(propene)'});
+ M.ptfe=repUnit(['F','F','F','F'],{alt:'PTFE'});
+ M.pq23=repUnit(['F','F','F','Cl'],{alt:'polymer for question'});
+ M.ps=repUnit(['H','H','H','C6H5'],{alt:'poly(phenylethene)'});
+ M.dmh=skel(['','','','','',''],{},[{at:1,chain:['']},{at:2,chain:['']}],{alt:'2,3-dimethylhexane'});
+ M.eMpe=skel(['','','','',''],{1:2},[{at:2,chain:['','']},{at:3,chain:['']}],{alt:'3-ethyl-4-methylpent-2-ene'});
+ M.mhex1ene=skel(['','','','','',''],{0:2},[{at:1,chain:['']}],{alt:'2-methylhex-1-ene'});
+ M.q45=skel(['','','','','',''],{1:2},[{at:1,chain:['']},{at:2,chain:['']},{at:4,chain:['']}],{alt:'alkene for question'});
+ M.q44=draw([{x:0,y:0,l:'H3C'},{x:44,y:0,l:'CH'},{x:88,y:0,l:'CH2'},{x:132,y:0,l:'CH'},{x:176,y:0,l:'CH3'},{x:44,y:-34,l:'CH3'},{x:132,y:-34,l:'CH2CH3'}],[[0,1,1],[1,2,1],[2,3,1],[3,4,1],[1,5,1],[3,6,1]],{alt:'alkane for question'});
+ M.mpropane=skel(['','',''],{},[{at:1,chain:['']}],{alt:'methylpropane'});
+ M.mpentane=skel(['','','','',''],{},[{at:2,chain:['']}],{alt:'3-methylpentane'});
+ M.but2ene=skel(['','','',''],{1:2},[],{alt:'but-2-ene'});
+ M.mbut2ene=skel(['','','',''],{1:2},[{at:1,chain:['']}],{alt:'2-methylbut-2-ene'});
+ M.hexane=skel(['','','','','',''],{},[],{alt:'hexane'});
+ M.but1ene=skel(['','','',''],{0:2},[],{alt:'but-1-ene'});
+ M.ethylhexane=skel(['','','','','',''],{},[{at:2,chain:['','']}],{alt:'3-ethylhexane'});
+ M.pentan2ol=skel(['','','','',''],{},[{at:1,chain:['OH']}],{alt:'pentan-2-ol'});
+ M.ethanol=skel(['','','OH'],{},[],{alt:'ethanol'});
+ M.butan1ol=skel(['','','','','OH'],{},[],{alt:'butan-1-ol'});
+ M.propan1olFull=full([{up:'H',down:'H'},{up:'H',down:'H'},{up:'H',down:'H'}],{left:'H',right:'OH',alt:'propan-1-ol'});
+ M.hexdiol=skel(['','','','','',''],{},[{at:1,chain:['OH']},{at:4,chain:['OH']}],{alt:'hexane-2,5-diol'});
+ M.hextriol=skel(['','','','','',''],{},[{at:1,chain:['OH']},{at:2,chain:['OH']},{at:3,chain:['OH']}],{alt:'hexane-2,3,4-triol'});
+ M.bromobutane=skel(['Br','','','',''],{},[],{alt:'1-bromobutane'});
+ M.ccfmp=skel(['','','','',''],{},[{at:1,chain:['Cl']},{at:2,chain:['F']},{at:3,chain:['']}],{alt:'2-chloro-3-fluoro-4-methylpentane'});
+ M.bromopropane=skel(['','',''],{},[{at:1,chain:['Br']}],{alt:'2-bromopropane'});
+ M.dce=skel(['Cl','','','Cl'],{},[],{alt:'1,2-dichloroethane'});
+ M.hexanal=skel(['','','','','','','O'],{5:2},[],{alt:'hexanal'});
+ M.butanone=skel(['','','',''],{},[{at:1,chain:['O'],order:2}],{alt:'butan-2-one'});
+ M.propanal=skel(['','','','O'],{2:2},[],{alt:'propanal'});
+ M.propanone=skel(['','',''],{},[{at:1,chain:['O'],order:2}],{alt:'propanone'});
+ M.hexdione=skel(['','','','','',''],{},[{at:1,chain:['O'],order:2},{at:2,chain:['O'],order:2}],{alt:'hexane-2,3-dione'});
+ M.fpentanal=skel(['O','','','','',''],{0:2},[{at:3,chain:['F']}],{alt:'3-fluoropentanal'});
+ M.mpentanone=skel(['','','','',''],{},[{at:1,chain:['O'],order:2},{at:3,chain:['']}],{alt:'4-methylpentan-2-one'});
+ M.ethanoic=skel(['','','OH'],{},[{at:1,chain:['O'],order:2}],{alt:'ethanoic acid'});
+ M.propanoic=skel(['','','','OH'],{},[{at:2,chain:['O'],order:2}],{alt:'propanoic acid'});
+ M.methoxymethane=skel(['','O',''],{},[],{alt:'methoxymethane'});
+ M.methoxyethane=skel(['','O','',''],{},[],{alt:'methoxyethane'});
+ M.ethylprop=skel(['','','','O','',''],{},[{at:2,chain:['O'],order:2}],{alt:'ethyl propanoate'});
+ M.methanamine=draw([{x:0,y:0,l:'H3C'},{x:50,y:0,l:'NH2'}],[[0,1,1]],{alt:'methanamine'});
+ M.ethanamide=skel(['','','NH2'],{},[{at:1,chain:['O'],order:2}],{alt:'ethanamide'});
+ M.toluene=benzene([{x:58,y:0,l:''}],[[0,6,1]],{alt:'methylbenzene'});
+ M.q74=benzene([{x:56,y:-15,l:''},{x:82,y:0,l:'C'},{x:108,y:-15,l:'O'},{x:82,y:32,l:'H'}],[[0,6,1],[6,7,1],[7,8,2],[7,9,1]],{alt:'molecule for question',hlEllipse:{cx:92,cy:2,rx:30,ry:18,rot:-30}});
+ M.q75=skel(['','','','','','Cl'],{},[{at:1,chain:['']},{at:1,chain:['OH'],side:'down'}],{alt:'5-chloro-2-methylpentan-2-ol'});
+ M.lactic=skel(['','','','OH'],{},[{at:1,chain:['OH']},{at:2,chain:['O'],order:2}],{alt:'2-hydroxypropanoic acid'});
+ M.methylpropanal=skel(['','','','O'],{2:2},[{at:1,chain:['']}],{alt:'2-methylpropanal'});
+ M.pentan3one=skel(['','','','',''],{},[{at:2,chain:['O'],order:2}],{alt:'pentan-3-one'});
+ M.butan2ol=skel(['','','',''],{},[{at:1,chain:['OH']}],{alt:'butan-2-ol'});
+ M.alloy=`<svg viewBox="0 0 260 150" width="300" style="max-width:100%"><g>${(()=>{let s='';for(let r=0;r<3;r++)for(let c=0;c<5;c++){s+=`<circle cx="${30+c*50}" cy="${28+r*46}" r="20" fill="var(--ch)" opacity=".85"/><text x="${30+c*50}" y="${33+r*46}" fill="#fff" font-size="16" text-anchor="middle">+</text>`;}
+   [[55,51],[105,28],[205,74],[155,97],[80,120]].forEach(([x,y])=>{s+=`<circle cx="${x}" cy="${y}" r="9" fill="#9fd3f0" stroke="var(--ch)"/>`;});return s;})()}</g></svg>`;
+}
+
+buildFigs();
+/* ===== The app ===== */
+const APP={
+ id:'7I_2.4_3.2_v1', klass:'7I', subject:'IB Chemistry', color:'#008AD1',
+ title:'Self-study: materials & organic chemistry',
+ intro:'Your teacher is away for three lessons. This app takes you through <b>Structure 2.4 From models to materials</b> and <b>Structure 3.2 Classification of organic compounds</b> – one lesson per period. Have your <b>textbook</b>, <b>data booklet</b> and <b>exercise book</b> ready.',
+ handin:'<b>Hand-in:</b> at the end of each lesson, download your report and upload it to the assignment your teacher has set up (e.g. on Teams or Moodle). If the download button does not work on your device, use <b>Copy report text</b> and paste it into the hand-in instead. Unfinished book work is homework.',
+ lessons:[]
+};
+
+APP.lessons.push({id:'L1',short:'L1_Materials',title:'Lesson 1',sub:'Structure 2.4 From models to materials',color:'#008AD1',sections:[
+ {title:'Goals for today',kind:'start',time:2,items:[
+  {type:'html',html:`<p>By the end of this lesson you can …</p><ul class="goals">
+   <li>describe bonding as a <b>continuum</b> between the ionic, covalent and metallic models, shown in a <b>bonding triangle</b>;</li>
+   <li>use electronegativity values to place a compound in the bonding triangle;</li>
+   <li>explain why <b>alloys</b> have enhanced properties;</li>
+   <li>describe <b>polymers</b> as macromolecules made of repeating units (monomers);</li>
+   <li>show how <b>addition polymers</b> form by breaking the double bond in each monomer.</li></ul>
+   <p class="muted">How it works: read each <b>Learn</b> section, do the short tasks (marked automatically), do the 📖 book work, then the quiz and the exam-style questions. For the written exam answers you compare your answer with the markscheme and mark yourself – be honest, your teacher sees your answers.</p>`}]},
+
+ {title:'The bonding triangle',kind:'learn',time:14,items:[
+  {type:'html',html:`<p>Not every compound is clearly ionic, covalent or metallic. Bonding is a <b>continuum</b>: most bonds are a mixture of the three models. We show this in the <b>bonding triangle</b> (data booklet, section 17).</p>
+   <div class="two"><div><p>To find a compound's position you need the <b>electronegativities</b> χ of the two elements (data booklet, section 9):</p>
+   <ul><li><b>Electronegativity difference</b> Δχ = |χ<sub>A</sub> − χ<sub>B</sub>| → vertical axis, the <b>ionic–covalent</b> parameter</li>
+   <li><b>Mean electronegativity</b> χ̄ = (χ<sub>A</sub> + χ<sub>B</sub>)/2 → horizontal axis, the <b>metallic–covalent</b> parameter</li></ul></div>
+   <div class="card mini"><b>Reading the triangle</b><br>top corner: ionic (large Δχ)<br>bottom left: metallic (low χ̄, small Δχ)<br>bottom right: covalent (high χ̄, small Δχ)<br>middle region: polar covalent</div></div>
+   <div class="we"><b>Worked example – sodium chloride</b><br>χ(Na) = 0.9, χ(Cl) = 3.2<br>Δχ = |0.9 − 3.2| = 2.3 &nbsp;&nbsp; χ̄ = (0.9 + 3.2)/2 = 2.05<br>→ high up in the triangle: NaCl is mainly <b>ionic</b>.</div>
+   <p>The right-hand scale of the triangle gives the <b>percentage ionic character</b>: the larger Δχ, the higher the % ionic character.</p>`},
+  {type:'tool',tool:'triangle'},
+  {type:'tip',html:'Electronegativities for the tasks: Na 0.9 · H 2.2 · Mg 1.3 · O 3.4 · Fe 1.8 · S 2.6 · Si 1.9 · Cl 3.2 · Al 1.6'},
+  {type:'input',id:'l1t1',label:'Task 1',q:'Calculate Δχ for magnesium oxide, MgO.',num:[2.1,0.001],show:'2.1',ex:'Δχ = |1.3 − 3.4| = 2.1'},
+  {type:'input',id:'l1t2',label:'Task 2',q:'Calculate the mean electronegativity χ̄ of MgO (2 decimal places).',num:[2.35,0.051],show:'2.35',ex:'χ̄ = (1.3 + 3.4)/2 = 2.35'},
+  {type:'mcq',id:'l1t3',label:'Task 3',q:'Use your values and the triangle: which bonding best describes MgO?',opts:['mainly metallic','mainly ionic','non-polar covalent','polar covalent'],a:1,ex:'Δχ = 2.1 is large → near the ionic corner.'},
+  {type:'mcq',id:'l1t4',label:'Task 4',q:'Iron(II) sulfide, FeS: Δχ = 0.8 and χ̄ = 2.2. Where is FeS in the triangle?',opts:['ionic region','metallic region','polar covalent region','exactly at the covalent corner'],a:2,ex:'Small to medium Δχ with a medium mean electronegativity puts FeS in the polar covalent region.'},
+  {type:'mcq',id:'l1t5',label:'Task 5',q:'Which quantity is the ionic–covalent parameter?',opts:['mean electronegativity','electronegativity difference','atomic radius','ionisation energy'],a:1},
+  {type:'book',id:'l1b1',text:'Study the <b>worked example on page 202</b> and answer <b>practice question 1 on page 203</b>.'}]},
+
+ {title:'Alloys',kind:'learn',time:8,items:[
+  {type:'html',html:`<div class="two"><div><p>An <b>alloy</b> is a mixture of a metal with other metals or non-metals whose atoms have a <b>different size</b>.</p>
+   <p>Alloys have <b>enhanced properties</b> compared with the pure metals because the cations are packed differently:</p>
+   <ul><li>the added atoms/ions <b>disrupt the regular lattice</b>;</li><li>layers of cations <b>cannot slide past each other as easily</b>;</li>
+   <li>so alloys are often <b>stronger/harder</b>, more chemically stable and more <b>resistant to corrosion</b> – but <b>less ductile and less malleable</b>.</li></ul></div>
+   <div class="fig">${M.alloy}<div class="cap">Smaller atoms (light) disrupt the layers of metal cations.</div></div></div>
+   <table class="tb"><tr><th>alloy</th><th>composition</th><th>useful property</th></tr>
+   <tr><td>steel</td><td>iron + carbon</td><td>harder and stronger than iron</td></tr>
+   <tr><td>stainless steel</td><td>steel with at least 11 % chromium</td><td>Cr reacts with oxygen and forms a chromium oxide layer on the surface → resistant to corrosion, prevents rusting</td></tr>
+   <tr><td>bronze</td><td>copper + tin</td><td>harder than pure copper, resistant to corrosion</td></tr>
+   <tr><td>brass</td><td>copper + zinc</td><td>highly malleable, acoustic and antimicrobial properties</td></tr></table>`},
+  {type:'match',id:'l1t6',label:'Task 6',q:'Match each alloy with its main components.',rows:[['steel','iron + carbon'],['bronze','copper + tin'],['brass','copper + zinc'],['stainless steel','iron + carbon + chromium']],opts:['iron + carbon','copper + tin','copper + zinc','iron + carbon + chromium']},
+  {type:'mcq',id:'l1t7',label:'Task 7',q:'Why is stainless steel resistant to corrosion?',opts:['Chromium forms a protective oxide layer on the surface.','Carbon atoms fill all gaps in the lattice.','Iron is more reactive than chromium.','It contains no iron.'],a:0},
+  {type:'mcq',id:'l1t8',label:'Task 8',q:'Which property usually <b>decreases</b> when a metal is alloyed?',opts:['hardness','strength','malleability','resistance to corrosion'],a:2,ex:'The layers cannot slide past each other as easily, so the alloy is less malleable and less ductile.'},
+  {type:'book',id:'l1b2',text:'Read <b>pages 198 and 199</b> and answer the <b>practice question on page 205</b>.'}]},
+
+ {title:'Polymers',kind:'learn',time:9,items:[
+  {type:'html',html:`<p><b>Polymers</b> are covalently bonded materials with low thermal and electrical conductivity and low density. They are <b>macromolecules</b>: very large molecules made when many <b>monomers</b> (small molecules) join in a <b>polymerization reaction</b> (addition or condensation polymerization).</p>
+   <p>The <b>repeating unit</b> is the smallest group of atoms that, connected one after the other, makes up the polymer chain. We draw it with <b>open bonds</b> at both ends, in brackets, with subscript <i>n</i> for the number of repeating units:</p>
+   <div class="fig">${M.pe}<div class="cap">repeating unit of poly(ethene)</div></div>
+   <table class="tb"><tr><th>property</th><th>reason</th></tr>
+   <tr><td>strong</td><td>many strong covalent bonds between the monomer units</td></tr>
+   <tr><td>high melting and boiling points</td><td>a large number of intermolecular forces along the long chains</td></tr>
+   <tr><td>low thermal and electrical conductivity</td><td>no mobile charged particles</td></tr></table>
+   <p><b>Natural polymers:</b> proteins, cellulose, starch, DNA &nbsp;·&nbsp; <b>Synthetic polymers:</b> plastics</p>`},
+  {type:'mcq',id:'l1t9',label:'Task 9',q:'Which is a <b>synthetic</b> polymer?',opts:['starch','cellulose','poly(ethene)','DNA'],a:2},
+  {type:'mcq',id:'l1t10',label:'Task 10',q:'Why do polymers such as poly(ethene) not conduct electricity?',opts:['They have no mobile charged particles.','Their molecules are too large to move.','They contain ionic bonds.','Their intermolecular forces are too weak.'],a:0},
+  {type:'book',id:'l1b3',text:'Answer <b>practice questions 7 and 8 on page 210</b>.'},
+  {type:'book',id:'l1b4',text:'Read <b>pages 212, 213, 215 and 216</b> and answer <b>practice questions 10 and 11 on page 212</b> and <b>12 and 13 on page 216</b>.'}]},
+
+ {title:'Addition polymers',kind:'learn',time:7,items:[
+  {type:'html',html:`<p>In an <b>addition reaction</b> two reactants combine to form a single product. In <b>addition polymerization</b> monomers with a <b>C=C double bond</b> react: one bond of each double bond breaks and the two electrons form a new single covalent bond to the next monomer.</p>
+   <div class="row3"><div class="fig">${M.ethene}<div class="cap">n ethene</div></div><div class="arrow">→</div><div class="fig">${M.pe}<div class="cap">poly(ethene)</div></div></div>
+   <div class="we"><b>Recipe:</b> draw the monomer's C=C as C–C, keep all four substituents where they are, add open bonds left and right, brackets and <i>n</i>.</div>
+   <div class="row3"><div class="fig">${M.propene}<div class="cap">propene</div></div><div class="arrow">→</div><div class="fig">${M.pp}<div class="cap">poly(propene)</div></div></div>`},
+  {type:'mcq',id:'l1t11',label:'Task 11',q:'Which is the repeating unit of the polymer made from chloroethene?',fig:M.clEthene,opts:['–[CH<sub>2</sub>–CHCl]<sub>n</sub>–','–[CH<sub>2</sub>=CHCl]<sub>n</sub>–','–[CHCl–CHCl]<sub>n</sub>–','–[CH<sub>2</sub>–CH<sub>2</sub>Cl]<sub>n</sub>–'],a:0,ex:'The double bond becomes a single bond; the Cl stays on its carbon.'},
+  {type:'input',id:'l1t12',label:'Task 12',q:'Give the name (or formula) of the monomer of this polymer (PTFE).',fig:M.ptfe,accept:['tetrafluoroethene','CF2=CF2','CF2CF2','C2F4','tetrafluoroethylene'],show:'tetrafluoroethene, CF<sub>2</sub>=CF<sub>2</sub>'},
+  {type:'book',id:'l1b5',text:'Answer <b>practice questions 14 and 15 on page 219</b>.'}]},
+
+ {title:'Quiz',kind:'quiz',time:6,items:[
+  {type:'tip',html:'One attempt per question. The result counts for your report.'},
+  {type:'mcq',id:'l1q1',label:'1',q:'The three corners of the bonding triangle represent …',opts:['solid, liquid and gas','ionic, covalent and metallic bonding','alloys, polymers and ceramics','London, dipole–dipole and hydrogen bonding'],a:1},
+  {type:'mcq',id:'l1q2',label:'2',q:'A substance has Δχ = 0.2 and χ̄ = 2.6. Its bonding is mainly …',opts:['ionic','metallic','covalent','polar covalent with a high ionic character'],a:2},
+  {type:'mcq',id:'l1q3',label:'3',q:'Which statement describes an alloy?',opts:['a compound of two metals in a fixed ratio','a mixture of a metal with other metals or non-metals','an ionic compound of a metal','a pure metal that has been heated and cooled'],a:1},
+  {type:'mcq',id:'l1q4',label:'4',q:'Brass is an alloy of …',opts:['copper and tin','iron and carbon','copper and zinc','iron and chromium'],a:2},
+  {type:'mcq',id:'l1q5',label:'5',q:'A monomer for addition polymerization must contain …',opts:['a C=C double bond','an –OH group','a benzene ring','at least four carbon atoms'],a:0},
+  {type:'mcq',id:'l1q6',label:'6',q:'Which is a natural polymer?',opts:['poly(propene)','PVC','cellulose','PTFE'],a:2},
+  {type:'mcq',id:'l1q7',label:'7',q:'Why do polymers have high melting points?',opts:['There are many intermolecular forces along the long chains.','They contain delocalized electrons.','They are ionic.','Their monomers are gases.'],a:0},
+  {type:'mcq',id:'l1q8',label:'8',q:'Which pair would give the compound with the highest percentage ionic character? (χ: Na 0.9, Cl 3.2, Mg 1.3, O 3.4, Al 1.6, Si 1.9)',opts:['Na and Cl','Mg and O','Al and Cl','Si and O'],a:0,ex:'Δχ: NaCl 2.3, MgO 2.1, AlCl₃ 1.6, SiO₂ 1.5 – the largest Δχ means the highest ionic character.'}]},
+
+ {title:'Exam-style questions',kind:'exam',time:12,items:[
+  {type:'tip',html:'Paper 1A (multiple choice) is marked automatically. For Paper 1B/2 questions: write your full answer <b>first</b>, then open the markscheme and award yourself marks. Use your data booklet.'},
+  {type:'mcq',id:'l1e1',label:'Paper 1A · 1',q:'Alloying a metal with a metal of smaller atomic radius can disrupt the lattice and make it more difficult for atoms to slide over each other. Which property will increase as a result?',opts:['electrical conductivity','ductility','malleability','strength'],a:3,marks:1},
+  {type:'mcq',id:'l1e2',label:'Paper 1A · 2',q:'Which monomer would produce the polymer shown?',fig:M.pq23,opts:['CF<sub>3</sub>CCl<sub>2</sub>F','CF<sub>3</sub>CClHF','CF<sub>2</sub>CClF','CF<sub>2</sub>CF<sub>2</sub>'],a:2,marks:1,ex:'Repeating unit C(F)(F)–C(F)(Cl) → monomer CF₂=CClF.'},
+  {type:'mcq',id:'l1e3',label:'Paper 1A · 3',q:'Which monomer could produce this polymer?',fig:M.ps,opts:['C<sub>6</sub>H<sub>6</sub>CH<sub>2</sub>CH<sub>2</sub>','C<sub>6</sub>H<sub>6</sub>CHCH<sub>2</sub>','C<sub>6</sub>H<sub>5</sub>CHCH<sub>2</sub>','C<sub>6</sub>H<sub>5</sub>CH<sub>2</sub>CH<sub>2</sub>'],a:2,marks:1,ex:'The monomer is phenylethene (styrene), C₆H₅CH=CH₂. A substituent benzene ring is C₆H₅.'},
+  {type:'sa',id:'l1e4',label:'Paper 2 · 4',q:'Estimate the percent ionic character of sodium hydride, NaH. Use sections 9 and 17 of the data booklet.',marks:1,ms:['« % ionic character = » 40 %'],note:'Δχ = |0.9 − 2.2| = 1.3 → read off the right-hand scale of the bonding triangle.'},
+  {type:'sa',id:'l1e5',label:'Paper 2 · 5',q:'Outline why solid iron(II) sulfide is a polar covalent compound. Use sections 9 and 17 of the data booklet.',marks:1,ms:['«electronegativity difference» Δχ = 0.8 <b>AND</b> average «electronegativity» χ̄ = 2.2'],note:'These values place FeS in the polar covalent region of the bonding triangle.'},
+  {type:'sa',id:'l1e6',label:'Paper 2 · 6',q:'Explain why the addition of small amounts of carbon to iron makes the metal harder.',marks:2,ms:['disrupts the regular arrangement «of iron atoms/ions» <b>OR</b> carbon different size «to iron atoms/ions»','prevents layers/atoms sliding over each other']},
+  {type:'sa',id:'l1e7',label:'Paper 2 · 7',q:'Explain why stainless steel does not rust.',marks:2,ms:['chromium reacts with oxygen and forms a chromium oxide layer on the surface','layer prevents oxygen/water reaching the iron']},
+  {type:'sa',id:'l1e8',label:'Paper 2 · 8',q:'Draw the repeating unit of the addition polymer formed from propene, CH<sub>2</sub>=CHCH<sub>3</sub>.',drawn:true,marks:2,ms:['correct repeating unit: two carbons joined by a single bond, CH<sub>3</sub> on one carbon, H atoms on the rest','brackets/continuation bonds and <i>n</i> shown'],msFig:M.pp}]},
+
+ {title:'Report & hand-in',kind:'report',items:[]}
+]});
+
+APP.lessons.push({id:'L2',short:'L2_Hydrocarbons',title:'Lesson 2',sub:'Structure 3.2 Organic compounds & naming hydrocarbons',color:'#005BAB',sections:[
+ {title:'Goals for today',kind:'start',time:2,items:[
+  {type:'html',html:`<p>By the end of this lesson you can …</p><ul class="goals">
+   <li>explain why carbon forms so many compounds;</li>
+   <li>represent organic compounds with <b>empirical, molecular, structural (full and condensed) and skeletal</b> formulas;</li>
+   <li>describe a <b>homologous series</b> and use the general formulas of alkanes, alkenes and alkynes;</li>
+   <li>name hydrocarbons with up to six carbons in the main chain using <b>IUPAC rules</b>.</li></ul>`}]},
+
+ {title:'Organic compounds & formulas',kind:'learn',time:10,items:[
+  {type:'html',html:`<p>An <b>organic compound</b> is a compound that contains carbon (except CO<sub>2</sub> and H<sub>2</sub>CO<sub>3</sub>). Carbon forms more compounds than all other elements together, because each carbon atom forms <b>four strong covalent bonds</b> – to other carbon atoms (<b>catenation</b>) or to other elements.</p>
+   <p>One molecule, five ways to write it – <b>butanoic acid</b>:</p>
+   <table class="tb fm"><tr><th>formula type</th><th>what it shows</th><th>butanoic acid</th></tr>
+   <tr><td>molecular</td><td>the actual number of each type of atom</td><td>C<sub>4</sub>H<sub>8</sub>O<sub>2</sub></td></tr>
+   <tr><td>empirical</td><td>the simplest whole-number ratio of atoms</td><td>C<sub>2</sub>H<sub>4</sub>O</td></tr>
+   <tr><td>full structural</td><td>every atom and every bond</td><td>${M.butanoicFull}</td></tr>
+   <tr><td>condensed structural</td><td>each carbon with its attached atoms, no bonds drawn</td><td>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>COOH</td></tr>
+   <tr><td>skeletal</td><td>lines only: each corner/end is a C atom, H on carbon not shown; other atoms are written</td><td>${M.butanoicSkel}</td></tr></table>`},
+  {type:'match',id:'l2t1',label:'Task 1',q:'Butane: match each formula to its type.',rows:[['C<sub>4</sub>H<sub>10</sub>','molecular'],['C<sub>2</sub>H<sub>5</sub>','empirical'],['CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>','condensed structural'],['a zigzag line with four corners/ends','skeletal']],opts:['molecular','empirical','condensed structural','skeletal']},
+  {type:'input',id:'l2t2',label:'Task 2',q:'Write the empirical formula of hexene, C<sub>6</sub>H<sub>12</sub>.',accept:['CH2'],show:'CH<sub>2</sub>'},
+  {type:'mcq',id:'l2t3',label:'Task 3',q:'In a skeletal formula, what does the end of a line (with no letter) represent?',opts:['a hydrogen atom','a carbon atom with its hydrogens','a lone pair','a double bond'],a:1},
+  {type:'book',id:'l2b1',text:'Answer <b>practice questions 1, 2 and 3 on page 259</b>.'}]},
+
+ {title:'Homologous series',kind:'learn',time:10,items:[
+  {type:'html',html:`<p>A <b>homologous series</b> is a family of compounds with the <b>same general formula</b>; successive members differ by a common structural unit, <b>CH<sub>2</sub></b>. Members have <b>similar reactivity</b> and <b>gradually changing physical properties</b> (because the chain length changes) – for example, boiling point increases with chain length.</p>
+   <p>Compounds with only single bonds are <b>saturated</b>; compounds that also contain double or triple bonds are <b>unsaturated</b>.</p>
+   <table class="tb"><tr><th>series</th><th>general formula</th><th>bonds between C atoms</th><th>example</th></tr>
+   <tr><td>alkanes</td><td>C<sub>n</sub>H<sub>2n+2</sub></td><td>only single → saturated</td><td>ethane, C<sub>2</sub>H<sub>6</sub><br>${M.ethane}</td></tr>
+   <tr><td>alkenes</td><td>C<sub>n</sub>H<sub>2n</sub></td><td>single and a double → unsaturated</td><td>ethene, C<sub>2</sub>H<sub>4</sub><br>${M.ethene}</td></tr>
+   <tr><td>alkynes</td><td>C<sub>n</sub>H<sub>2n−2</sub></td><td>single and a triple → unsaturated</td><td>ethyne, C<sub>2</sub>H<sub>2</sub><br>${M.ethyne}</td></tr></table>
+   <p class="muted">The alkanes: methane CH<sub>4</sub>, ethane C<sub>2</sub>H<sub>6</sub>, propane C<sub>3</sub>H<sub>8</sub>, butane C<sub>4</sub>H<sub>10</sub>, pentane C<sub>5</sub>H<sub>12</sub>, hexane C<sub>6</sub>H<sub>14</sub>.</p>`},
+  {type:'match',id:'l2t4',label:'Task 4',q:'Which homologous series does each hydrocarbon belong to?',rows:[['C<sub>5</sub>H<sub>12</sub>','alkane'],['C<sub>5</sub>H<sub>10</sub>','alkene'],['C<sub>4</sub>H<sub>6</sub>','alkyne'],['C<sub>7</sub>H<sub>16</sub>','alkane'],['C<sub>3</sub>H<sub>6</sub>','alkene']],opts:['alkane','alkene','alkyne']},
+  {type:'input',id:'l2t5',label:'Task 5',q:'Write the molecular formula of the alkane with 8 carbon atoms.',accept:['C8H18'],show:'C<sub>8</sub>H<sub>18</sub>'},
+  {type:'mcq',id:'l2t6',label:'Task 6',q:'Which statement about a homologous series is <b>not</b> correct?',opts:['Members have the same general formula.','Successive members differ by CH<sub>2</sub>.','Members have similar chemical reactivity.','Members have identical boiling points.'],a:3,ex:'Physical properties such as boiling point change gradually with chain length.'}]},
+
+ {title:'Naming hydrocarbons (IUPAC)',kind:'learn',time:14,items:[
+  {type:'html',html:`<p>The <b>International Union of Pure and Applied Chemistry (IUPAC)</b> has developed a universal naming system.</p>
+   <div class="two"><table class="tb sm"><tr><th>C atoms</th><th>stem</th><th>C atoms</th><th>stem</th></tr><tr><td>1</td><td>meth-</td><td>4</td><td>but-</td></tr><tr><td>2</td><td>eth-</td><td>5</td><td>pent-</td></tr><tr><td>3</td><td>prop-</td><td>6</td><td>hex-</td></tr></table>
+   <table class="tb sm"><tr><th>bonding</th><th>ending</th></tr><tr><td>only single bonds</td><td>-ane</td></tr><tr><td>with a double bond</td><td>-ene</td></tr><tr><td>with a triple bond</td><td>-yne</td></tr></table></div>
+   <p><b>Side chains</b> get the stem + <b>-yl</b>: methyl (1 C), ethyl (2 C), propyl (3 C), butyl (4 C). Several identical side chains: <b>di</b>-, <b>tri</b>-, <b>tetra</b>-, penta-, hexa-.</p>
+   <div class="steps"><div><span class="n">1</span> Find the <b>longest carbon chain</b>, number it and name it → stem. Number from the end that gives the side chains (and multiple bonds) the <b>smallest numbers</b>.</div>
+   <div><span class="n">2</span> Identify the <b>bonds</b> and their position → ending, e.g. but-1-ene.</div>
+   <div><span class="n">3</span> Identify the <b>side chains</b> and their positions → prefix. Several different side chains in <b>alphabetical order</b>; identical ones with di, tri, …</div></div>
+   <p class="muted">Write numbers and letters with a hyphen (3-ethylhexane); separate numbers with commas (2,3-dimethylhexane).</p>
+   <div class="row3 wrap"><div class="fig">${M.hexane}<div class="cap">hexane</div></div><div class="fig">${M.but1ene}<div class="cap">but-1-ene</div></div><div class="fig">${M.ethylhexane}<div class="cap">3-ethylhexane</div></div><div class="fig">${M.dmh}<div class="cap">2,3-dimethylhexane</div></div><div class="fig">${M.eMpe}<div class="cap">3-ethyl-4-methylpent-2-ene</div></div></div>`},
+  {type:'tip',html:'Type names like <b>2-methylbutane</b> or <b>but-1-ene</b> – hyphens between numbers and letters, commas between numbers, no spaces.'},
+  {type:'input',id:'l2t7',label:'Task 7',q:'Name this compound: H–C≡C–CH<sub>3</sub>',accept:['propyne','prop-1-yne'],show:'propyne'},
+  {type:'input',id:'l2t8',label:'Task 8',q:'Name this compound.',fig:M.mhex1ene,accept:['2-methylhex-1-ene'],hint:'Longest chain with the double bond: 6 C. The double bond starts at C1.'},
+  {type:'input',id:'l2t9',label:'Task 9',q:'Name this compound.',fig:M.but2ene,accept:['but-2-ene','2-butene'],show:'but-2-ene'},
+  {type:'input',id:'l2t10',label:'Task 10',q:'Name this compound.',fig:M.mpropane,accept:['methylpropane','2-methylpropane'],show:'2-methylpropane (methylpropane)',ex:'A methyl group on C1 would just make the chain longer, so the “2” can be left out – both answers are accepted.'},
+  {type:'input',id:'l2t11',label:'Task 11',q:'Name this compound.',fig:M.mpentane,accept:['3-methylpentane'],hint:'The longest chain has 5 C atoms.'},
+  {type:'input',id:'l2t12',label:'Task 12',q:'Name CH<sub>3</sub>C(CH<sub>3</sub>)<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>.',accept:['2,2-dimethylbutane'],hint:'Two methyl groups on the same carbon: 2,2-di…'},
+  {type:'book',id:'l2b2',text:'Answer <b>practice questions 9 and 10 on page 273</b>.'}]},
+
+ {title:'Quiz',kind:'quiz',time:6,items:[
+  {type:'tip',html:'One attempt per question. The result counts for your report.'},
+  {type:'mcq',id:'l2q1',label:'1',q:'What is the general formula of the alkenes?',opts:['C<sub>n</sub>H<sub>2n+2</sub>','C<sub>n</sub>H<sub>2n</sub>','C<sub>n</sub>H<sub>2n−2</sub>','C<sub>n</sub>H<sub>n</sub>'],a:1},
+  {type:'mcq',id:'l2q2',label:'2',q:'A saturated hydrocarbon contains …',opts:['only single bonds','at least one double bond','a triple bond','an –OH group'],a:0},
+  {type:'mcq',id:'l2q3',label:'3',q:'Successive members of a homologous series differ by …',opts:['CH','CH<sub>2</sub>','CH<sub>3</sub>','C<sub>2</sub>H<sub>4</sub>'],a:1},
+  {type:'mcq',id:'l2q4',label:'4',q:'The stem “pent-” means …',opts:['4 carbon atoms','5 carbon atoms','6 carbon atoms','a five-membered ring'],a:1},
+  {type:'mcq',id:'l2q5',label:'5',q:'A side chain with two carbon atoms is called …',opts:['methyl','ethyl','ethane','diethyl'],a:1},
+  {type:'mcq',id:'l2q6',label:'6',q:'What is the empirical formula of butane, C<sub>4</sub>H<sub>10</sub>?',opts:['C<sub>4</sub>H<sub>10</sub>','CH<sub>2</sub>','C<sub>2</sub>H<sub>5</sub>','CH<sub>3</sub>'],a:2},
+  {type:'mcq',id:'l2q7',label:'7',q:'Which is the correct name of CH<sub>2</sub>=CHCH<sub>2</sub>CH<sub>3</sub>?',opts:['but-1-ene','but-2-ene','butane','but-1-yne'],a:0},
+  {type:'mcq',id:'l2q8',label:'8',q:'Why does the boiling point increase from methane to hexane?',opts:['The molecules get longer, so the intermolecular forces get stronger.','More double bonds are present.','The covalent bonds inside the molecules get stronger.','The molecules become ionic.'],a:0}]},
+
+ {title:'Exam-style questions',kind:'exam',time:12,items:[
+  {type:'tip',html:'Paper 1A is marked automatically. For Paper 1B/2: write your answer first, then open the markscheme and mark yourself honestly.'},
+  {type:'mcq',id:'l2e1',label:'Paper 1A · 1',q:'Which is a homologous series?',opts:['C<sub>2</sub>H<sub>4</sub>, C<sub>3</sub>H<sub>5</sub>, C<sub>4</sub>H<sub>6</sub>','C<sub>2</sub>H<sub>2</sub>, C<sub>3</sub>H<sub>4</sub>, C<sub>4</sub>H<sub>6</sub>','C<sub>2</sub>H<sub>2</sub>, C<sub>2</sub>H<sub>4</sub>, C<sub>2</sub>H<sub>6</sub>','C<sub>2</sub>H<sub>2</sub>, C<sub>4</sub>H<sub>4</sub>, C<sub>6</sub>H<sub>6</sub>'],a:1,marks:1,ex:'C₂H₂, C₃H₄, C₄H₆ all fit CₙH₂ₙ₋₂ (alkynes) and differ by CH₂.'},
+  {type:'mcq',id:'l2e2',label:'Paper 1A · 2',q:'What is the IUPAC name of the molecule shown?',fig:M.q44,opts:['2,4-dimethylhexane','3,5-dimethylhexane','2-methyl-4-ethylpentane','2-ethyl-4-methylpentane'],a:0,marks:1,ex:'The longest chain runs through the CH₂CH₃ group: 6 C. Numbering from the left gives methyl groups on C2 and C4.'},
+  {type:'mcq',id:'l2e3',label:'Paper 1A · 3',q:'What is the IUPAC name of this molecule?',fig:M.q45,opts:['1,1,2,4-tetramethylpent-1-ene','2,4,5-trimethylhex-4-ene','2,4,5,5-tetramethylpent-4-ene','2,3,5-trimethylhex-2-ene'],a:3,marks:1,ex:'Longest chain 6 C, numbered so the double bond gets the lowest number (C2). Methyl groups on C2, C3 and C5.'},
+  {type:'mcq',id:'l2e4',label:'Paper 1A · 4',q:'Which compound is unsaturated?',opts:['C<sub>3</sub>H<sub>8</sub>','C<sub>3</sub>H<sub>6</sub>','C<sub>5</sub>H<sub>12</sub>','CH<sub>4</sub>'],a:1,marks:1},
+  {type:'input',id:'l2e5',label:'Paper 2 · 5',marks:1,q:'State the IUPAC name of CH<sub>3</sub>CH(CH<sub>3</sub>)CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub>.',accept:['2,3-dimethylpentane'],hint:'Find the longest chain first (5 C).'},
+  {type:'sa',id:'l2e6',label:'Paper 2 · 6',q:'(a) Draw the skeletal formula of 2-methylbut-2-ene. (b) State its molecular formula.',drawn:true,marks:2,ms:['correct skeletal formula: 4-carbon chain, double bond between C2 and C3, methyl on C2','C<sub>5</sub>H<sub>10</sub>'],msFig:M.mbut2ene},
+  {type:'sa',id:'l2e7',label:'Paper 2 · 7',q:'Hexane, C<sub>6</sub>H<sub>14</sub>, and hex-1-ene, C<sub>6</sub>H<sub>12</sub>, belong to different homologous series. (a) State the general formula of each series. (b) State which of the two compounds is unsaturated and explain why.',marks:3,ms:['alkanes C<sub>n</sub>H<sub>2n+2</sub> <b>AND</b> alkenes C<sub>n</sub>H<sub>2n</sub>','hex-1-ene «is unsaturated»','contains a C=C double bond <b>OR</b> not only single bonds']},
+  {type:'sa',id:'l2e8',label:'Paper 2 · 8',q:'Explain why the boiling points of the alkanes increase as the chain length increases.',marks:2,ms:['larger molecules/more electrons <b>OR</b> larger surface area','stronger «London/dispersion» intermolecular forces <b>OR</b> more energy needed to separate the molecules']}]},
+
+ {title:'Report & hand-in',kind:'report',items:[]}
+]});
+
+APP.lessons.push({id:'L3',short:'L3_FunctionalGroups',title:'Lesson 3',sub:'Structure 3.2 Functional groups',color:'#005BAB',sections:[
+ {title:'Goals for today',kind:'start',time:2,items:[
+  {type:'html',html:`<p>By the end of this lesson you can …</p><ul class="goals">
+   <li>explain what a <b>functional group</b> is and why it gives a class of compounds its properties;</li>
+   <li>recognise halogenoalkanes, alcohols, aldehydes, ketones, carboxylic acids, ethers, esters, amines, amides and aromatic compounds;</li>
+   <li>name and draw simple halogenoalkanes, alcohols, aldehydes, ketones and carboxylic acids.</li></ul>`}]},
+
+ {title:'Functional groups – overview',kind:'learn',time:5,items:[
+  {type:'html',html:`<p>A <b>functional group</b> is an atom or group of atoms that gives an organic compound its physical and chemical properties. Compounds are divided into <b>classes</b>; each class has the same functional group. (R = the rest of the molecule, a carbon chain.)</p>
+   <table class="tb"><tr><th>class</th><th>functional group</th><th>group name</th><th>name ending / prefix</th></tr>
+   <tr><td>halogenoalkanes</td><td>R–X (X = F, Cl, Br, I)</td><td>halogeno</td><td>fluoro-, chloro-, bromo-, iodo-</td></tr>
+   <tr><td>alcohols</td><td>R–OH</td><td>hydroxyl</td><td>-ol</td></tr>
+   <tr><td>aldehydes</td><td>R–CHO</td><td>carbonyl (at the chain end)</td><td>-al</td></tr>
+   <tr><td>ketones</td><td>R–CO–R′</td><td>carbonyl (inside the chain)</td><td>-one</td></tr>
+   <tr><td>carboxylic acids</td><td>R–COOH</td><td>carboxyl</td><td>-oic acid</td></tr>
+   <tr><td>ethers</td><td>R–O–R′</td><td>ether (alkoxy)</td><td>alkoxy…ane</td></tr>
+   <tr><td>esters</td><td>R–COO–R′</td><td>ester</td><td>-yl …-oate</td></tr>
+   <tr><td>amines</td><td>R–NH<sub>2</sub></td><td>amino</td><td>-amine</td></tr>
+   <tr><td>amides</td><td>R–CONH<sub>2</sub></td><td>amido</td><td>-amide</td></tr>
+   <tr><td>aromatics</td><td>benzene ring</td><td>phenyl</td><td>…benzene</td></tr></table>`},
+  {type:'match',id:'l3t1',label:'Task 1',q:'Match the functional group to the class.',rows:[['–OH','alcohol'],['–COOH','carboxylic acid'],['–NH<sub>2</sub>','amine'],['–COO–','ester'],['C=O inside the chain','ketone'],['–O– between two C atoms','ether']],opts:['alcohol','carboxylic acid','amine','ester','ketone','ether']}]},
+
+ {title:'Halogenoalkanes & alcohols',kind:'learn',time:12,items:[
+  {type:'html',html:`<h3>Halogenoalkanes</h3><p>Hydrocarbons that contain fluorine, chlorine, bromine or iodine (R–X). The halogen is written as a <b>prefix</b> with its position and number at the beginning; halogens and other side chains are listed in <b>alphabetical order</b>.</p>
+   <div class="row3 wrap"><div class="fig">${M.bromobutane}<div class="cap">1-bromobutane</div></div><div class="fig">${M.ccfmp}<div class="cap">2-chloro-3-fluoro-4-methylpentane</div></div><div class="fig"><div class="big">CHCl<sub>3</sub></div><div class="cap">trichloromethane</div></div></div>
+   <h3>Alcohols</h3><p>Alcohols have a <b>hydroxyl group</b> (–OH). One or more –OH groups can be attached, but only one per carbon atom.</p>
+   <ul><li>ending <b>-ol</b>;</li><li>the <b>position</b> of the –OH group is given with a number;</li><li>several –OH groups: di, tri … → the “e” of the alkane stays: <b>hexane-2,5-diol</b>.</li></ul>
+   <div class="row3 wrap"><div class="fig">${M.propan1olFull}<div class="cap">propan-1-ol</div></div><div class="fig">${M.pentan2ol}<div class="cap">pentan-2-ol</div></div><div class="fig">${M.hexdiol}<div class="cap">hexane-2,5-diol</div></div></div>`},
+  {type:'input',id:'l3t2',label:'Task 2',q:'Name this compound.',fig:M.bromopropane,accept:['2-bromopropane'],show:'2-bromopropane'},
+  {type:'input',id:'l3t3',label:'Task 3',q:'Name CH<sub>2</sub>ClCH<sub>2</sub>Cl.',accept:['1,2-dichloroethane'],hint:'Two chlorine atoms → dichloro; give both positions.'},
+  {type:'input',id:'l3t4',label:'Task 4',q:'Name this alcohol.',fig:M.ethanol,accept:['ethanol'],show:'ethanol'},
+  {type:'input',id:'l3t5',label:'Task 5',q:'Name this alcohol.',fig:M.butan1ol,accept:['butan-1-ol','1-butanol'],show:'butan-1-ol'},
+  {type:'input',id:'l3t6',label:'Task 6',q:'Name this alcohol.',fig:M.butan2ol,accept:['butan-2-ol','2-butanol'],show:'butan-2-ol'},
+  {type:'sa',id:'l3t7',label:'Task 7',q:'Draw the skeletal formula of hexane-2,3,4-triol in your exercise book. Then compare.',drawn:true,marks:1,ms:['6-carbon chain with –OH on C2, C3 and C4'],msFig:M.hextriol},
+  {type:'book',id:'l3b1',text:'Answer the <b>practice questions on page 275</b>.'}]},
+
+ {title:'Aldehydes, ketones & carboxylic acids',kind:'learn',time:13,items:[
+  {type:'html',html:`<h3>Aldehydes and ketones</h3><p>Both have a <b>carbonyl group</b>, C=O (a carbon atom double-bonded to an oxygen atom).</p>
+   <ul><li><b>Aldehydes</b>: the carbonyl carbon has at least one H atom → it is always at the <b>end</b> of the chain (C1, no number needed). Ending <b>-al</b>.</li>
+   <li><b>Ketones</b>: no H atom on the carbonyl carbon → it is <b>inside</b> the chain; give its position. Ending <b>-one</b>.</li>
+   <li>The carbonyl carbon is part of the longest chain.</li></ul>
+   <div class="row3 wrap"><div class="fig">${M.hexanal}<div class="cap">hexanal</div></div><div class="fig">${M.butanone}<div class="cap">butan-2-one</div></div><div class="fig">${M.propanone}<div class="cap">propanone</div></div></div>
+   <h3>Carboxylic acids</h3><p>They have a <b>carboxyl group</b>, –COOH: a carbon atom double-bonded to an oxygen atom and bonded to an –OH group. Ending <b>-oic acid</b>; the carboxyl carbon is always C1, so no number is needed.</p>
+   <div class="row3 wrap"><div class="fig">${M.ethanoic}<div class="cap">ethanoic acid, CH<sub>3</sub>COOH</div></div><div class="fig">${M.butanoicSkel}<div class="cap">butanoic acid</div></div></div>`},
+  {type:'input',id:'l3t8',label:'Task 8',q:'Name this compound.',fig:M.propanal,accept:['propanal'],show:'propanal'},
+  {type:'input',id:'l3t9',label:'Task 9',q:'Name this compound.',fig:M.hexdione,accept:['hexane-2,3-dione'],show:'hexane-2,3-dione',hint:'Two C=O groups inside the chain → -dione; keep the “e” of hexane.'},
+  {type:'input',id:'l3t10',label:'Task 10',q:'Name this compound.',fig:M.pentan3one,accept:['pentan-3-one','3-pentanone'],show:'pentan-3-one'},
+  {type:'input',id:'l3t11',label:'Task 11',q:'Name this compound.',fig:M.propanoic,accept:['propanoic acid'],show:'propanoic acid'},
+  {type:'input',id:'l3t12',label:'Task 12',q:'Name CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>COOH.',accept:['butanoic acid'],show:'butanoic acid'},
+  {type:'mcq',id:'l3t13',label:'Task 13',q:'How do the structures of an aldehyde and a ketone differ?',opts:['Only the aldehyde has a C=O group.','In an aldehyde the C=O carbon carries an H atom (chain end); in a ketone it is bonded to two C atoms.','Ketones contain an –OH group.','Aldehydes are always cyclic.'],a:1},
+  {type:'sa',id:'l3t14',label:'Task 14',q:'Draw the skeletal formulas of (a) 3-fluoropentanal and (b) 4-methylpentan-2-one in your exercise book. Then compare.',drawn:true,marks:2,ms:['(a) 5-carbon chain, C=O at C1 (chain end), F on C3','(b) 5-carbon chain, C=O at C2, methyl on C4'],msFig:M.fpentanal+' &nbsp; '+M.mpentanone},
+  {type:'book',id:'l3b2',text:'Answer the <b>practice questions on page 278</b>.'}]},
+
+ {title:'Ethers, esters, amines, amides, aromatics',kind:'learn',time:6,items:[
+  {type:'html',html:`<p>For these classes you need to <b>recognise</b> the functional group and know the example names.</p>
+   <table class="tb"><tr><th>class</th><th>example</th><th>structure</th></tr>
+   <tr><td>ether (R–O–R′)</td><td>methoxymethane<br>methoxyethane</td><td>${M.methoxymethane} ${M.methoxyethane}</td></tr>
+   <tr><td>ester (R–COO–R′)</td><td>ethyl propanoate</td><td>${M.ethylprop}</td></tr>
+   <tr><td>amine (R–NH<sub>2</sub>)</td><td>methanamine</td><td>${M.methanamine}</td></tr>
+   <tr><td>amide (R–CONH<sub>2</sub>)</td><td>ethanamide</td><td>${M.ethanamide}</td></tr>
+   <tr><td>aromatic (benzene ring)</td><td>methylbenzene</td><td>${M.toluene}</td></tr></table>`},
+  {type:'match',id:'l3t15',label:'Task 15',q:'To which class does each compound belong?',rows:[['CH<sub>3</sub>OCH<sub>2</sub>CH<sub>3</sub>','ether'],['CH<sub>3</sub>COOCH<sub>2</sub>CH<sub>3</sub>','ester'],['CH<sub>3</sub>CH<sub>2</sub>NH<sub>2</sub>','amine'],['CH<sub>3</sub>CH<sub>2</sub>CONH<sub>2</sub>','amide'],['CH<sub>3</sub>CH<sub>2</sub>CHO','aldehyde'],['C<sub>6</sub>H<sub>5</sub>CH<sub>2</sub>CH<sub>3</sub>','aromatic']],opts:['ether','ester','amine','amide','aldehyde','aromatic']},
+  {type:'book',id:'l3b3',text:'Answer the <b>practice questions on page 267</b>.'}]},
+
+ {title:'Quiz',kind:'quiz',time:6,items:[
+  {type:'tip',html:'One attempt per question. The result counts for your report.'},
+  {type:'mcq',id:'l3q1',label:'1',q:'Which ending is used for aldehydes?',opts:['-ol','-al','-one','-oic acid'],a:1},
+  {type:'mcq',id:'l3q2',label:'2',q:'Which functional group do all alcohols contain?',opts:['carbonyl','carboxyl','hydroxyl','amino'],a:2},
+  {type:'mcq',id:'l3q3',label:'3',q:'What is the name of CH<sub>3</sub>COOH?',opts:['methanoic acid','ethanoic acid','ethanol','ethanal'],a:1},
+  {type:'mcq',id:'l3q4',label:'4',q:'Propanone, CH<sub>3</sub>COCH<sub>3</sub>, belongs to the …',opts:['aldehydes','ketones','carboxylic acids','ethers'],a:1},
+  {type:'mcq',id:'l3q5',label:'5',q:'CH<sub>3</sub>CH<sub>2</sub>Br is a(n) …',opts:['alcohol','halogenoalkane','amine','alkene'],a:1},
+  {type:'mcq',id:'l3q6',label:'6',q:'Which functional group is found in amines?',opts:['–NH<sub>2</sub>','–CONH<sub>2</sub>','–NO<sub>2</sub>','–CN'],a:0},
+  {type:'mcq',id:'l3q7',label:'7',q:'What is the correct name for the compound with an –OH group on C2 and C5 of a six-carbon chain?',opts:['hexan-2,5-ol','hexane-2,5-diol','2,5-hexanol','hexane-2,5-dione'],a:1},
+  {type:'mcq',id:'l3q8',label:'8',q:'In which compound is the carbonyl carbon bonded to an –OH group?',opts:['an aldehyde','a ketone','a carboxylic acid','an ether'],a:2}]},
+
+ {title:'Exam-style questions',kind:'exam',time:12,items:[
+  {type:'tip',html:'Paper 1A is marked automatically. For Paper 1B/2: write your answer first, then open the markscheme and mark yourself honestly.'},
+  {type:'mcq',id:'l3e1',label:'Paper 1A · 1',q:'Which of the three statements are correct for propanone and butanone, which belong to the same homologous series?<br>I. They have the same empirical formula.<br>II. They differ by CH<sub>2</sub>.<br>III. They both have the general formula C<sub>n</sub>H<sub>2n</sub>O.',opts:['I and II only','I and III only','II and III only','I, II and III'],a:2,marks:1,ex:'Empirical formulas: C₃H₆O and C₄H₈O – not the same, so I is wrong.'},
+  {type:'mcq',id:'l3e2',label:'Paper 1A · 2',q:'Which functional group is circled in the molecule?',fig:M.q74,opts:['hydroxyl','carboxyl','carbonyl','ether'],a:2,marks:1,ex:'C=O with an H on the carbon: the carbonyl group of an aldehyde.'},
+  {type:'mcq',id:'l3e3',label:'Paper 1A · 3',q:'What is the IUPAC name of this compound?',fig:M.methylpropanal,opts:['2-methylpropanal','butanal','2-methylpropan-1-one','butan-2-one'],a:0,marks:1},
+  {type:'sa',id:'l3e4',label:'Paper 2 · 4',q:'State the class of compounds to which methyl methanoate belongs.',marks:1,ms:['esters']},
+  {type:'sa',id:'l3e5',label:'Paper 2 · 5',q:'Draw the skeletal formula of 5-chloro-2-methylpentan-2-ol.',drawn:true,marks:2,ms:['5-carbon chain with Cl on C5','–OH <b>AND</b> –CH<sub>3</sub> both on C2'],msFig:M.q75},
+  {type:'sa',id:'l3e6',label:'Paper 2 · 6',q:'Lactic acid has the structure shown. Identify the <b>two</b> functional groups by name.',fig:M.lactic,marks:2,ms:['hydroxyl','carboxyl'],note:'“alcohol” and “carboxylic acid” name the classes – the question asks for the functional groups.'},
+  {type:'input',id:'l3e7',label:'Paper 2 · 7',marks:1,q:'State the IUPAC name of CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>OH.',accept:['propan-1-ol','1-propanol'],show:'propan-1-ol'},
+  {type:'sa',id:'l3e8',label:'Paper 2 · 8',q:'Propanal and propanone both have the molecular formula C<sub>3</sub>H<sub>6</sub>O. Describe how their structures differ.',marks:2,ms:['propanal: C=O at the end of the chain / carbonyl carbon bonded to an H atom «aldehyde»','propanone: C=O in the middle of the chain / carbonyl carbon bonded to two C atoms «ketone»']}]},
+
+ {title:'Report & hand-in',kind:'report',items:[]}
+]});
+
+/* ================= Boot ================= */
+load();
+if(!S.student)showStart();else if(S.current)openLesson(S.current,S.section||0);else showHome();
+
+</script></body></html>
